@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mathématiques CPGE : cours et exercices corrigés</title>
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; }
+  :root {
+    --blue: #1a3a5c;
+    --gold: #c9a84c;
+    --light: #f5f7fa;
+    --text: #222;
+    --gray: #666;
+    --border: #dde3ec;
+  }
+  body { font-family: 'Georgia', serif; color: var(--text); background: #fff; }
+
+  /* TOP BAR */
+  .topbar {
+    background: var(--blue);
+    color: #fff;
+    font-size: 0.75rem;
+    padding: 6px 20px;
+    display: flex;
+    justify-content: flex-end;
+    gap: 16px;
+    font-family: sans-serif;
+  }
+  .topbar a { color: #cdd8e8; text-decoration: none; }
+  .topbar a:hover { color: var(--gold); }
+
+  /* HEADER */
+  header {
+    background: #fff;
+    border-bottom: 3px solid var(--gold);
+    padding: 20px 40px;
+    display: flex;
+    align-items: center;
+    gap: 20px;
+  }
+  .logo-circle {
+    width: 72px; height: 72px;
+    background: var(--blue);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.6rem; color: var(--gold); font-weight: bold;
+    flex-shrink: 0;
+    box-shadow: 0 2px 8px rgba(26,58,92,0.18);
+  }
+  .site-title h1 { font-size: 1.45rem; color: var(--blue); line-height: 1.2; }
+  .site-title p { font-size: 0.88rem; color: var(--gray); font-family: sans-serif; margin-top: 3px; }
+
+  /* NAV */
+  nav {
+    background: var(--blue);
+    position: relative;
+  }
+  nav ul { list-style: none; display: flex; flex-wrap: wrap; padding: 0 30px; }
+  nav > ul > li { position: relative; }
+  nav > ul > li > a {
+    display: block;
+    color: #cdd8e8;
+    text-decoration: none;
+    padding: 13px 16px;
+    font-size: 0.82rem;
+    font-family: sans-serif;
+    font-weight: 600;
+    letter-spacing: 0.03em;
+    transition: background 0.2s, color 0.2s;
+  }
+  nav > ul > li > a:hover,
+  nav > ul > li:hover > a { background: var(--gold); color: #fff; }
+
+  /* DROPDOWN */
+  nav ul ul {
+    display: none;
+    position: absolute;
+    top: 100%; left: 0;
+    background: #1d4570;
+    min-width: 230px;
+    z-index: 100;
+    box-shadow: 0 4px 16px rgba(0,0,0,0.2);
+  }
+  nav ul ul li a {
+    display: block;
+    color: #cdd8e8;
+    text-decoration: none;
+    padding: 10px 18px;
+    font-size: 0.78rem;
+    font-family: sans-serif;
+    border-bottom: 1px solid rgba(255,255,255,0.07);
+    transition: background 0.15s;
+  }
+  nav ul ul li a:hover { background: var(--gold); color: #fff; }
+  nav ul ul ul {
+    top: 0; left: 100%;
+  }
+  nav ul li:hover > ul { display: block; }
+
+  /* HERO BANNER */
+  .hero {
+    background: linear-gradient(135deg, var(--blue) 0%, #0e2440 100%);
+    padding: 54px 40px;
+    text-align: center;
+    color: #fff;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '∑ ∫ ∂ π √ ∞ ∈ ⊂ ℝ ∀ ∃ ⊕';
+    position: absolute;
+    font-size: 5rem;
+    opacity: 0.04;
+    top: 10px; left: 0; right: 0;
+    letter-spacing: 10px;
+  }
+  .hero h2 { font-size: 2rem; margin-bottom: 10px; letter-spacing: 0.02em; }
+  .hero p { font-size: 1rem; color: #b8ccdf; font-family: sans-serif; max-width: 600px; margin: 0 auto 22px; }
+  .hero .btn {
+    display: inline-block;
+    background: var(--gold);
+    color: #fff;
+    padding: 11px 28px;
+    border-radius: 3px;
+    text-decoration: none;
+    font-family: sans-serif;
+    font-size: 0.88rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    transition: background 0.2s;
+  }
+  .hero .btn:hover { background: #a8893a; }
+
+  /* CONTENT LAYOUT */
+  .container { max-width: 1100px; margin: 0 auto; padding: 36px 30px; display: grid; grid-template-columns: 1fr 300px; gap: 36px; }
+
+  /* POSTS */
+  .post-list {}
+  .section-title {
+    font-size: 0.7rem;
+    font-family: sans-serif;
+    font-weight: 700;
+    letter-spacing: 0.15em;
+    color: var(--gold);
+    text-transform: uppercase;
+    border-bottom: 2px solid var(--border);
+    padding-bottom: 8px;
+    margin-bottom: 22px;
+  }
+  .post-card {
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 22px 24px;
+    margin-bottom: 20px;
+    transition: box-shadow 0.2s;
+  }
+  .post-card:hover { box-shadow: 0 4px 14px rgba(26,58,92,0.1); }
+  .post-meta { font-size: 0.73rem; color: var(--gray); font-family: sans-serif; margin-bottom: 6px; }
+  .post-meta span { background: var(--blue); color: #fff; padding: 2px 8px; border-radius: 2px; margin-right: 6px; }
+  .post-card h3 { font-size: 1.1rem; color: var(--blue); margin-bottom: 8px; line-height: 1.35; }
+  .post-card h3 a { text-decoration: none; color: inherit; }
+  .post-card h3 a:hover { color: var(--gold); }
+  .post-card p { font-size: 0.88rem; color: #555; line-height: 1.7; }
+  .read-more {
+    display: inline-block;
+    margin-top: 12px;
+    font-size: 0.78rem;
+    font-family: sans-serif;
+    color: var(--gold);
+    font-weight: 700;
+    text-decoration: none;
+    letter-spacing: 0.04em;
+  }
+  .read-more:hover { text-decoration: underline; }
+
+  /* SIDEBAR */
+  .sidebar {}
+  .widget {
+    background: var(--light);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 18px 20px;
+    margin-bottom: 22px;
+  }
+  .widget h4 {
+    font-size: 0.7rem;
+    font-family: sans-serif;
+    font-weight: 700;
+    letter-spacing: 0.15em;
+    color: var(--blue);
+    text-transform: uppercase;
+    border-bottom: 2px solid var(--gold);
+    padding-bottom: 6px;
+    margin-bottom: 14px;
+  }
+  .widget ul { list-style: none; }
+  .widget ul li { border-bottom: 1px solid var(--border); padding: 7px 0; font-size: 0.85rem; }
+  .widget ul li:last-child { border-bottom: none; }
+  .widget ul li a { text-decoration: none; color: var(--blue); }
+  .widget ul li a:hover { color: var(--gold); }
+  .widget ul li .count {
+    float: right; background: var(--blue); color: #fff;
+    font-size: 0.7rem; padding: 1px 7px; border-radius: 10px;
+    font-family: sans-serif;
+  }
+  .widget p { font-size: 0.85rem; color: #555; line-height: 1.65; }
+  .tag-cloud { display: flex; flex-wrap: wrap; gap: 6px; }
+  .tag {
+    background: #fff; border: 1px solid var(--border);
+    color: var(--blue); padding: 4px 10px; border-radius: 3px;
+    font-size: 0.75rem; font-family: sans-serif; text-decoration: none;
+    transition: all 0.15s;
+  }
+  .tag:hover { background: var(--gold); border-color: var(--gold); color: #fff; }
+
+  /* FOOTER */
+  footer {
+    background: var(--blue);
+    color: #8aa8c4;
+    font-family: sans-serif;
+    font-size: 0.8rem;
+    padding: 30px 40px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 14px;
+    border-top: 3px solid var(--gold);
+  }
+  footer a { color: var(--gold); text-decoration: none; }
+  footer a:hover { text-decoration: underline; }
+
+  @media (max-width: 768px) {
+    header { padding: 16px 18px; }
+    .container { grid-template-columns: 1fr; padding: 20px 16px; }
+    nav > ul > li > a { padding: 10px 10px; font-size: 0.75rem; }
+    .hero { padding: 36px 18px; }
+    .hero h2 { font-size: 1.4rem; }
+    footer { flex-direction: column; text-align: center; }
+  }
+</style>
+</head>
+<body>
+
+<!-- TOP BAR -->
+<div class="topbar">
+  <a href="#">Connexion</a>
+  <a href="#">S'abonner</a>
+  <a href="#">Contact</a>
+</div>
+
+<!-- HEADER -->
+<header>
+  <div class="logo-circle">∑</div>
+  <div class="site-title">
+    <h1>Mathématiques CPGE : cours et exercices corrigés</h1>
+    <p>Mathématiques des concours Post Bac</p>
+  </div>
+</header>
+
+<!-- NAV -->
+<nav>
+  <ul>
+    <li><a href="#">Welcome</a></li>
+    <li>
+      <a href="#">TSI sup ▾</a>
+      <ul>
+        <li><a href="#">Cours Sup</a></li>
+        <li><a href="#">TD SUP</a></li>
+        <li>
+          <a href="#">Devoirs Sup ▸</a>
+          <ul>
+            <li><a href="#">Devoirs 2014-2015</a></li>
+            <li><a href="#">Devoirs 2013-2014</a></li>
+            <li><a href="#">DL, DS 2012-2013</a></li>
+            <li><a href="#">DL 2011-2012</a></li>
+            <li><a href="#">DS 2011-2012</a></li>
+            <li><a href="#">DS 2010-2011</a></li>
+            <li><a href="#">DL 2010-2011</a></li>
+          </ul>
+        </li>
+      </ul>
+    </li>
+    <li>
+      <a href="#">TSI spé ▾</a>
+      <ul>
+        <li><a href="#">Année préparatoire 2025-2026</a></li>
+        <li><a href="#">TSI spécial 2022-2023</a></li>
+        <li><a href="#">Prépa Concours 2022</a></li>
+        <li><a href="#">DL et DS 2018-2019</a></li>
+        <li><a href="#">Devoirs Spé</a></li>
+        <li><a href="#">TD Spé</a></li>
+        <li><a href="#">Cours maths 2TSI</a></li>
+      </ul>
+    </li>
+    <li><a href="#">CNC</a></li>
+    <li><a href="#">ESC spé</a></li>
+    <li>
+      <a href="#">Liens utiles ▾</a>
+      <ul>
+        <li><a href="#">Divers pour CPGE</a></li>
+      </ul>
+    </li>
+    <li>
+      <a href="#">SUPTECH ▾</a>
+      <ul>
+        <li><a href="#">Sup-tech S4 : Topologie</a></li>
+        <li><a href="#">Sup-tech Analyse 3 S3</a></li>
+        <li><a href="#">Sup-tech Analyse 2 S2</a></li>
+        <li><a href="#">Sup-tech Analyse 1 S1</a></li>
+        <li><a href="#">Cours Analyse 1</a></li>
+      </ul>
+    </li>
+    <li>
+      <a href="#">Prépa Tout Niveau ▾</a>
+      <ul>
+        <li><a href="#">Méthode de travail</a></li>
+        <li><a href="#">Travail en prépa</a></li>
+        <li><a href="#">Sommes et produits</a></li>
+        <li><a href="#">Formulaires</a></li>
+        <li><a href="#">Méthodologie</a></li>
+      </ul>
+    </li>
+    <li><a href="#">Livres à lire</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <h2>Mathématiques CPGE</h2>
+  <p>Cours, exercices corrigés, devoirs surveillés et ressources pour les classes préparatoires TSI, MP, PSI et concours Post Bac.</p>
+  <a href="#" class="btn">Accéder aux ressources</a>
+</div>
+
+<!-- MAIN CONTENT -->
+<div class="container">
+  <main class="post-list">
+    <div class="section-title">Derniers articles</div>
+
+    <div class="post-card">
+      <div class="post-meta"><span>TSI spé</span> 18 novembre 2025</div>
+      <h3><a href="#">Année préparatoire 2025-2026</a></h3>
+      <p>Retrouvez toutes les ressources pour l'année préparatoire en cours : cours complets, travaux dirigés, devoirs libres et devoirs surveillés corrigés pour les classes TSI spé.</p>
+      <a href="#" class="read-more">Lire la suite →</a>
+    </div>
+
+    <div class="post-card">
+      <div class="post-meta"><span>Méthode</span> 3 septembre 2024</div>
+      <h3><a href="#">🧠 Méthode de travail en mathématiques : comment réussir en CPGE grâce à la concentration</a></h3>
+      <p>Le secret que l'école ne t'enseigne pas. La concentration n'est pas un don, c'est une discipline. Découvrez les techniques concrètes pour optimiser votre travail en classe préparatoire.</p>
+      <a href="#" class="read-more">Lire la suite →</a>
+    </div>
+
+    <div class="post-card">
+      <div class="post-meta"><span>SUPTECH</span> 15 mai 2024</div>
+      <h3><a href="#">Sup-tech S4 : Topologie et calcul différentiel</a></h3>
+      <p>Cours complet de topologie et calcul différentiel pour les étudiants de Sup-tech semestre 4 : ouverts, fermés, compacité, applications différentiables, théorème des fonctions implicites.</p>
+      <a href="#" class="read-more">Lire la suite →</a>
+    </div>
+
+    <div class="post-card">
+      <div class="post-meta"><span>TSI spé</span> 10 janvier 2024</div>
+      <h3><a href="#">TSI spécial 2022-2023 — Bilan et ressources complètes</a></h3>
+      <p>Accès à l'ensemble des ressources de l'année 2022-2023 : DL, DS, TD corrigés, fiches de révision et annales des concours CNC et ESC.</p>
+      <a href="#" class="read-more">Lire la suite →</a>
+    </div>
+
+    <div class="post-card">
+      <div class="post-meta"><span>Concours</span> 5 mars 2023</div>
+      <h3><a href="#">Préparation aux Concours 2022 — CNC Maths TSI</a></h3>
+      <p>Programme complet de préparation aux concours CNC avec exercices ciblés, annales corrigées et conseils de gestion du temps en épreuve.</p>
+      <a href="#" class="read-more">Lire la suite →</a>
+    </div>
+  </main>
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar">
+    <div class="widget">
+      <h4>À propos</h4>
+      <p>Blog de mathématiques destiné aux étudiants en Classes Préparatoires aux Grandes Écoles (CPGE), filière TSI. Cours, exercices et devoirs corrigés par un agrégé de mathématiques.</p>
+    </div>
+
+    <div class="widget">
+      <h4>Catégories</h4>
+      <ul>
+        <li><a href="#">TSI Sup</a><span class="count">24</span></li>
+        <li><a href="#">TSI Spé</a><span class="count">31</span></li>
+        <li><a href="#">SUPTECH</a><span class="count">12</span></li>
+        <li><a href="#">CNC / Concours</a><span class="count">9</span></li>
+        <li><a href="#">ESC spé</a><span class="count">7</span></li>
+        <li><a href="#">Méthode de travail</a><span class="count">5</span></li>
+        <li><a href="#">Livres à lire</a><span class="count">4</span></li>
+        <li><a href="#">Divers CPGE</a><span class="count">11</span></li>
+      </ul>
+    </div>
+
+    <div class="widget">
+      <h4>Archives</h4>
+      <ul>
+        <li><a href="#">2025-2026</a></li>
+        <li><a href="#">2022-2023</a></li>
+        <li><a href="#">2021-2022</a></li>
+        <li><a href="#">2019-2020</a></li>
+        <li><a href="#">2018-2019</a></li>
+        <li><a href="#">2014-2015</a></li>
+        <li><a href="#">2010-2011</a></li>
+      </ul>
+    </div>
+
+    <div class="widget">
+      <h4>Mots-clés</h4>
+      <div class="tag-cloud">
+        <a href="#" class="tag">Intégration</a>
+        <a href="#" class="tag">Analyse</a>
+        <a href="#" class="tag">Algèbre</a>
+        <a href="#" class="tag">Suites</a>
+        <a href="#" class="tag">VO₂max</a>
+        <a href="#" class="tag">Topologie</a>
+        <a href="#" class="tag">Matrices</a>
+        <a href="#" class="tag">CNC</a>
+        <a href="#" class="tag">Probabilités</a>
+        <a href="#" class="tag">DS corrigés</a>
+      </div>
+    </div>
+
+    <div class="widget">
+      <h4>Liens utiles</h4>
+      <ul>
+        <li><a href="https://marathon427.wordpress.com" target="_blank">Blog Esprit Marathon</a></li>
+        <li><a href="https://prepas.org" target="_blank">prepas.org</a></li>
+        <li><a href="https://www.concours-communs-inp.fr" target="_blank">CNC officiel</a></li>
+        <li><a href="https://www.geogebra.org" target="_blank">GeoGebra</a></li>
+        <li><a href="https://www.wolframalpha.com" target="_blank">Wolfram Alpha</a></li>
+      </ul>
+    </div>
+  </aside>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div>© 2026 · <strong style="color:#fff">Mathématiques CPGE</strong> · Mohammedia, Maroc</div>
+  <div>Agrégé de Mathématiques · CPGE TSI</div>
+  <div><a href="https://mathscpge.wordpress.com" target="_blank">mathscpge.wordpress.com</a></div>
+</footer>
+
+</body>
+</html>
